@@ -1,20 +1,28 @@
-const {app} = require('express')
+const {Router} = require('express')
+const userRouter = Router()
 
-app.post('/signup',async(req,res)=>{
+userRouter.post('/signup',async(req,res)=>{
 try{
     const email = req.body.email;
-    
+    const password = req.body.password;
+    const name = req.body.name;
+}catch(e){
+    res.status
 }
 })
 
-app.post('/login',async(req,res)=>{
+userRouter.post('/login',async(req,res)=>{
 
 })
 
-app.post('/purchase',async(req,res)=>{
+userRouter.post('/purchase',async(req,res)=>{
 
 })
 
-app.post('/mycourses',async(req,res)=>{
+userRouter.post('/mycourses',async(req,res)=>{
 
 })
+
+module.exports = {
+    userRouter: userRouter
+}
