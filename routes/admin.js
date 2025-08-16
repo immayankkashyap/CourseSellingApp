@@ -1,6 +1,8 @@
 const {Router} = require('express')
 const adminRouter = Router()
 
+
+
 adminRouter.post('admin-signup', async(req,res)=>{
 const email = req.body.email;
 const password = req.body.password;
