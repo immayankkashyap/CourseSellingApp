@@ -1,27 +1,26 @@
 const express = require("express");
 const mongoose = require("mongoose");
+require('dotenv').config();
 
 // Connecting databases
 const { UserModel, AdminModel, CourseModel } = require("./db");
 
 // user admin course routes
-const { userRoute } = require("./routes/user");
-const { adminRoute } = require("./routes/admin");
-const { courseRoute } = require("./routes/courses");
+const { userRouter } = require("./routes/user");
+const { adminRouter } = require("./routes/admin");
+const { courseRouter } = require("./routes/courses");
 
 const app = express();
 app.use(express.json());
 
 //
-app.use("/api/v1/user", userRoute);
-app.use("/api/v1/admin", adminRoute);
-app.use("/api/v1/course", courseRoute);
+app.use("/api/v1/user", userRouter);
+app.use("/api/v1/admin", adminRouter);
+app.use("/api/v1/course", courseRouter);
 
 async function main() {
   try {
-    const connection = await mongoose.connect( 
-      "mongodb+srv://admin:K8xlMrbLD6mYXnt2@cluster0.h4j9y7g.mongodb.net/CourseSellingApp"
-    );
+    const connection = await mongoose.connect(process.env.MONGODB_URI);
     console.log("connected to the database");
   } catch (e) {
     console.log("failed to connect", e);
