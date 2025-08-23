@@ -19,7 +19,7 @@ app.use("/api/v1/course", courseRoute);
 
 async function main() {
   try {
-    const connection = await mongoose.connect(
+    const connection = await mongoose.connect( 
       "mongodb+srv://admin:K8xlMrbLD6mYXnt2@cluster0.h4j9y7g.mongodb.net/CourseSellingApp"
     );
     console.log("connected to the database");
@@ -30,3 +30,5 @@ async function main() {
     console.log("Server is listening on port 3000");
   });
 }
+
+main()
